@@ -1,0 +1,142 @@
+═══════════════════════════════════════════════════════════
+    MITSUI COMMODITY PREDICTION - GITHUB QUICK COMMANDS
+═══════════════════════════════════════════════════════════
+
+📦 QUICK SETUP (5 MINUTES)
+═══════════════════════════════════════════════════════════
+
+1️⃣ INITIALIZE GIT
+   cd /path/to/your/project
+   git init
+   git add .
+   git commit -m "Initial commit: MITSUI Commodity Prediction solution"
+
+2️⃣ CREATE GITHUB REPO
+   Go to: https://github.com/new
+   • Name: mitsui-commodity-prediction
+   • Description: ML solution for MITSUI Commodity Prediction
+   • Public/Private: Your choice
+   • Don't initialize with README, .gitignore, or license
+   • Click "Create repository"
+
+3️⃣ PUSH TO GITHUB
+   git remote add origin https://github.com/yourusername/mitsui-commodity-prediction.git
+   git branch -M main
+   git push -u origin main
+
+4️⃣ UPDATE README
+   mv README_GITHUB.md README.md
+   # Edit README.md and replace 'yourusername' with your GitHub username
+   git add README.md
+   git commit -m "Update README"
+   git push
+
+✅ DONE!
+
+═══════════════════════════════════════════════════════════
+    COMMON GIT COMMANDS
+═══════════════════════════════════════════════════════════
+
+📝 MAKING CHANGES
+   git status                    # Check status
+   git add .                     # Stage all changes
+   git add filename.py           # Stage specific file
+   git commit -m "Your message"  # Commit changes
+   git push                      # Push to GitHub
+
+🔄 GETTING UPDATES
+   git pull                      # Pull latest changes
+   git fetch                     # Fetch without merging
+
+📊 VIEWING HISTORY
+   git log                       # View commit history
+   git log --oneline             # Compact history
+   git diff                      # View changes
+
+🌿 BRANCHES
+   git branch                    # List branches
+   git checkout -b new-branch    # Create new branch
+   git checkout main             # Switch to main
+   git merge branch-name         # Merge branches
+
+═══════════════════════════════════════════════════════════
+    AUTHENTICATION OPTIONS
+═══════════════════════════════════════════════════════════
+
+🔑 OPTION 1: PERSONAL ACCESS TOKEN
+   1. Go to: https://github.com/settings/tokens
+   2. Generate new token (classic)
+   3. Select scope: repo
+   4. Use token as password when pushing
+
+🔐 OPTION 2: SSH KEY
+   ssh-keygen -t ed25519 -C "your_email@example.com"
+   cat ~/.ssh/id_ed25519.pub
+   # Add to: https://github.com/settings/keys
+
+═══════════════════════════════════════════════════════════
+    TROUBLESHOOTING
+═══════════════════════════════════════════════════════════
+
+❌ "Authentication failed"
+   → Use personal access token, not password
+
+❌ "Remote already exists"
+   git remote remove origin
+   git remote add origin <url>
+
+❌ "Push rejected"
+   git pull origin main --rebase
+   git push origin main
+
+❌ "Large files"
+   git rm --cached large_file.csv
+   echo "large_file.csv" >> .gitignore
+   git commit -m "Remove large file"
+
+═══════════════════════════════════════════════════════════
+    AFTER PUSHING TO GITHUB
+═══════════════════════════════════════════════════════════
+
+✅ Add repository topics:
+   machine-learning, kaggle, time-series, ensemble-learning,
+   commodity-prediction, python
+
+✅ Create a release (optional):
+   git tag -a v1.0.0 -m "Initial release"
+   git push origin v1.0.0
+   # Then create release on GitHub website
+
+✅ Share your repository:
+   https://github.com/yourusername/mitsui-commodity-prediction
+
+═══════════════════════════════════════════════════════════
+    FILES IN THIS PROJECT
+═══════════════════════════════════════════════════════════
+
+📄 Core Files:
+   • mitsui_commodity_submission.py  [Main submission]
+   • requirements.txt                [Dependencies]
+
+📚 Documentation:
+   • INDEX.md                        [Navigation hub]
+   • QUICK_START.md                  [Quick submission]
+   • EXECUTIVE_SUMMARY.md            [Overview]
+   • README.md                       [Full docs]
+   • metric_strategy.md              [Metric analysis]
+   • feature_catalog.md              [Features]
+   • development_guide.md            [Local testing]
+
+🛠️ Setup Files:
+   • GITHUB_SETUP.md                 [Detailed guide]
+   • setup_git.sh                    [Automated setup]
+   • .gitignore                      [Git ignore rules]
+   • LICENSE                         [MIT License]
+
+═══════════════════════════════════════════════════════════
+
+📖 For detailed instructions, see: GITHUB_SETUP.md
+
+🚀 Good luck with your submission!
+
+═══════════════════════════════════════════════════════════
