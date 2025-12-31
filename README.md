@@ -436,6 +436,4 @@ Please refer to Kaggle competition terms and conditions.
 
 ---
 
-**Good luck! 🚀**
 
-*Remember: In this competition, consistent good predictions beat occasionally great predictions!*
