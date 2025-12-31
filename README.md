@@ -1,6 +1,6 @@
 # MITSUI & CO. Commodity Prediction Challenge - Solution Documentation
 
-## 🎯 Challenge Overview
+## Challenge Overview
 
 **Objective**: Develop robust AI models for accurate and stable long-term commodity price prediction
 
@@ -11,7 +11,7 @@ This metric rewards:
 - **Stability** in prediction quality
 - **Robustness** to market regime changes
 
-## 🧠 Solution Strategy
+## Solution Strategy
 
 ### Why This Approach is Optimal for the Metric
 
@@ -41,7 +41,7 @@ We need high average Spearman correlation. Our strategy:
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -79,9 +79,9 @@ We need high average Spearman correlation. Our strategy:
 
 ---
 
-## 📊 Feature Engineering Details
+## Feature Engineering Details
 
-### 1. **Rank Features** 🏆
+### 1. **Rank Features**
 ```python
 # Convert values to percentile ranks (0-100)
 rank_feature = value.rank() / len(values) * 100
@@ -92,7 +92,7 @@ zscore_feature = (value - mean) / std
 
 **Why?** Rank-based features directly optimize for Spearman correlation and are robust to outliers.
 
-### 2. **Rolling Window Features** 📈
+### 2. **Rolling Window Features**
 For windows [3, 5, 10, 20]:
 - `rolling_mean`: Trend direction
 - `rolling_std`: Volatility regime
@@ -101,7 +101,7 @@ For windows [3, 5, 10, 20]:
 
 **Why?** Capture temporal patterns at multiple time scales, crucial for commodity markets.
 
-### 3. **Momentum Features** 🚀
+### 3. **Momentum Features**
 - `momentum_1`: Short-term change (1 period)
 - `momentum_5`: Medium-term change (5 periods)
 - `rate_of_change`: Percentage change
@@ -109,7 +109,7 @@ For windows [3, 5, 10, 20]:
 
 **Why?** Commodities often exhibit momentum and trending behavior.
 
-### 4. **Cross-Asset Features** 🔗
+### 4. **Cross-Asset Features**
 - `ratio_features`: Asset1 / Asset2 (relative strength)
 - `spread_features`: Asset1 - Asset2 (pair relationships)
 
@@ -118,7 +118,7 @@ For windows [3, 5, 10, 20]:
 - Industrial metals vs equity indices (positive relationship)
 - Commodity currencies (AUD, CAD) vs commodity prices
 
-### 5. **Statistical Features** 📊
+### 5. **Statistical Features**
 - `ema_5, ema_20`: Exponential moving averages
 - `distance_from_ema`: Mean reversion signals
 
@@ -126,7 +126,7 @@ For windows [3, 5, 10, 20]:
 
 ---
 
-## 🤖 Model Ensemble
+## Model Ensemble
 
 ### Component Models
 
@@ -165,7 +165,7 @@ For windows [3, 5, 10, 20]:
 
 ---
 
-## 🎯 Optimization for the Specific Metric
+## Optimization for the Specific Metric
 
 ### Maximizing Numerator: Mean(Spearman Correlation)
 
@@ -192,7 +192,7 @@ Given:
 
 ---
 
-## 📈 Expected Performance
+## Expected Performance
 
 ### Baseline Comparisons
 
@@ -220,7 +220,7 @@ Given:
 
 ---
 
-## 🚀 Potential Improvements
+## Potential Improvements
 
 ### High Priority (Likely 10-20% improvement)
 
@@ -269,7 +269,7 @@ Given:
 
 ---
 
-## 📦 File Structure
+## File Structure
 
 ```
 mitsui_commodity_challenge/
@@ -298,7 +298,7 @@ mitsui_commodity_challenge/
 
 ---
 
-## 🔧 Usage
+## Usage
 
 ### Local Development
 
@@ -309,14 +309,6 @@ pip install polars kaggle-evaluation lightgbm xgboost scikit-learn pandas numpy
 # Test locally (won't run evaluation without Kaggle environment)
 python mitsui_commodity_submission.py
 ```
-
-### Kaggle Submission
-
-1. Create new Kaggle notebook
-2. Copy `mitsui_commodity_submission.py` content
-3. Enable internet (for package installation)
-4. Submit to competition
-5. Monitor leaderboard performance
 
 ### Key Configuration Options
 
@@ -340,54 +332,8 @@ weights = {
 
 ---
 
-## 📊 Monitoring & Debugging
 
-### Key Metrics to Track
-
-1. **Feature Matrix Shape**: Should be consistent across batches
-2. **Number of Targets**: Verify all targets being predicted
-3. **Prediction Distribution**: Check for extreme values or NaNs
-4. **Model Training Success**: Monitor which targets fail to train
-
-### Common Issues
-
-**Issue**: NaN predictions  
-**Solution**: Check feature engineering, ensure proper null handling
-
-**Issue**: Memory errors  
-**Solution**: Reduce window_sizes, limit cross-asset features
-
-**Issue**: Slow training  
-**Solution**: Reduce ensemble size, use fewer GBM iterations
-
----
-
-## 🎓 Key Learnings
-
-### What Makes This Competition Unique
-
-1. **Time Series API**: Must use provided evaluation framework
-2. **Online Learning**: Models trained iteratively as data arrives
-3. **No Peeking**: Cannot access future data (enforced by API)
-4. **Rank-Based Metric**: Different from typical regression metrics
-
-### Critical Success Factors
-
-1. ✅ **Understanding the metric** - optimize for consistency, not peak performance
-2. ✅ **Feature stability** - robust features that generalize across regimes  
-3. ✅ **Model diversity** - uncorrelated errors reduce variance
-4. ✅ **Careful validation** - ensure no data leakage, test temporal robustness
-
-### Pitfalls to Avoid
-
-1. ❌ **Overfitting**: Too many features, complex models → high variance
-2. ❌ **Data leakage**: Using future information in features
-3. ❌ **Single model**: High risk, high variance in rankings
-4. ❌ **Ignoring denominator**: Chasing accuracy without considering stability
-
----
-
-## 📚 References & Resources
+## References & Resources
 
 ### Competition Resources
 - [Competition Homepage](https://www.kaggle.com/competitions/mitsui-commodity-prediction-challenge)
@@ -406,7 +352,7 @@ weights = {
 
 ---
 
-## 👥 Contributing
+## Contributing
 
 This solution is for the MITSUI & CO. Commodity Prediction Challenge.  
 Feel free to adapt and improve for your own submissions!
@@ -420,20 +366,7 @@ Feel free to adapt and improve for your own submissions!
 
 ---
 
-## ⚖️ License
 
-This code is provided for educational and competition purposes.  
-Please refer to Kaggle competition terms and conditions.
 
----
-
-## 🙏 Acknowledgments
-
-- **AlpacaTech Co., Ltd.** - Problem design and data creation
-- **APILayer** - Forex data via Exchange Rates API
-- **MITSUI & CO., LTD.** - Competition hosting and prizes
-- **Kaggle Community** - Shared notebooks and discussions
-
----
 
 
